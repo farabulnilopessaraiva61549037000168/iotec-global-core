@@ -1,11 +1,11 @@
-﻿import os
+import os
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
 @app.route('/')
 def home():
-return "IOTEC ENGINE ONLINE — Agente Arquiteto Ativo em Nuvem"
+return "IOTEC ENGINE ONLINE - Agente Arquiteto Ativo em Nuvem"
 
 @app.route('/health')
 def health_check():
