@@ -10,3 +10,5 @@ __pycache__/
 *.db-shm
 ACERVO_MIDIAS/
 faturas/
+asaas_credentials.json
+wppconnect-server/node_modules/
