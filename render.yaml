@@ -1,6 +1,19 @@
-﻿services:
+services:
   - type: web
-    name: iotec-platform-1
-    env: python
+    name: iotec-api
+    runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+    startCommand: gunicorn render_wsgi:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: ASAAS_WEBHOOK_TOKEN
+        sync: false
+      - key: IOTEC_PAYPAL_ENABLED
+        value: "false"
+      - key: IOTEC_DISPARO_AUTOMATICO
+        value: "false"
+      - key: IOTEC_LANCE_AUTOMATICO
+        value: "false"
+      - key: IOTEC_COBRANCA_AUTOMATICA
+        value: "false"
+      - key: IOTEC_BLOQUEIO_IBGE
+        value: "2305332"
