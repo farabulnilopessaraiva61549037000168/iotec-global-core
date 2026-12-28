@@ -1,3 +1,8 @@
+from motor_ticket_iotec import selecionar_faixa_por_ocasiao
+from persistencia_ticket_iotec import (
+    liquidar_cotacao_idempotente,
+    registrar_cotacao_ordem,
+)
 from datetime import datetime, timezone
 import hmac, json, os, sqlite3
 from pathlib import Path
@@ -111,3 +116,17 @@ def webhook_asaas():
         "entrega_liberada": True,
         "receita_confirmada_brl": receita,
     }), 200
+
+@bp_comercial.post("/api/cotacao-ticket")
+def api_cotacao_ticket():
+    dados = request.get_json(silent=True) or {}
+    ordem_id = str(dados.get("ordem_id") or "").strip()
+    if not ordem_id:
+        return jsonify({"erro": "ordem_id_obrigatorio"}), 400
+
+    decisao = selecionar_faixa_por_ocasiao(dados)
+    if not decisao.get("permitido"):
+        return jsonify(decisao), 423
+
+    registro = registrar_cotacao_ordem(ordem_id, decisao)
+    return jsonify({"ordem_id": ordem_id, "registro": registro, **decisao}), 200
